@@ -1,1 +1,49 @@
-"# Legal_document_Rag" 
+# Legal Document AI Assistant
+
+An AI-powered application that helps users understand legal PDF documents using Retrieval-Augmented Generation (RAG).
+
+## Features
+- Upload legal PDF documents.
+- Extract and process PDF text automatically.
+- Ask questions about uploaded documents.
+- Generate document summaries.
+- Extract important legal clauses.
+- Maintain chat history.
+- User authentication.
+
+## Tech Stack
+- Python
+- Django
+- HTML, CSS
+- SQLite / PostgreSQL
+- Sentence Transformers
+- Groq API
+- PyPDF
+- Render
+
+## RAG Workflow
+PDF Upload → Text Extraction → Chunking → Embeddings → Semantic Search → LLM Response
+
+## Run Locally
+
+```bash
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+## Environment Variables
+
+Create a `.env` file and configure:
+
+```env
+SECRET_KEY=your_secret_key
+DEBUG=True
+GROQ_API_KEY=your_groq_api_key
+```
+
+## Disclaimer
+For educational and informational purposes only. This application does not replace professional legal advice.
+
+## Author
+Shubham S Vernekar
