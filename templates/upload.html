@@ -1,0 +1,100 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Upload Document | Legal AI</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2>⚖ Legal AI</h2>
+
+        <a href="{% url 'home' %}">Dashboard</a>
+        <a href="{% url 'upload' %}" class="active">Upload Documents</a>
+        <a href="{% url 'chat' %}">AI Assistant</a>
+    </aside>
+
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Upload Legal Document</h1>
+                <p>Upload your PDF and let AI process its contents.</p>
+            </div>
+        </div>
+
+
+        <section class="card">
+
+            <h2>Document Upload</h2>
+
+            <p>Select a legal PDF document from your computer.</p>
+
+            {% if error %}
+                <p class="alert">{{ error }}</p>
+            {% endif %}
+
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="title">Document Title</label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        placeholder="Enter document name"
+                        required
+                    >
+                </div>
+
+
+                <div class="upload-area">
+
+                    <div class="upload-icon">📄</div>
+
+                    <h3>Select your PDF document</h3>
+
+                    <p>Only PDF files are allowed.</p>
+
+                    <input
+                        type="file"
+                        name="pdf_file"
+                        id="pdf_file"
+                        accept=".pdf,application/pdf"
+                        required
+                    >
+
+                </div>
+
+
+                <button type="submit" class="btn">
+                    Upload Document
+                </button>
+
+            </form>
+
+        </section>
+
+        <a href="{% url 'home' %}">← Back to Dashboard</a>
+
+    </main>
+
+</div>
+
+</body>
+</html>

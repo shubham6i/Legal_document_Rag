@@ -1,0 +1,132 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Legal AI</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <h2>⚖ Legal AI</h2>
+
+        <a href="{% url 'home' %}" class="active">Dashboard</a>
+        <a href="{% url 'upload' %}">Upload Documents</a>
+        <a href="{% url 'chat' %}">AI Assistant</a>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn">Logout</button>
+        </form>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <div class="header">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Manage and explore your legal documents.</p>
+            </div>
+
+            <a href="{% url 'upload' %}" class="btn">
+                + Upload Document
+            </a>
+
+        </div>
+
+
+        <section class="card">
+
+            <h2>Welcome, {{ request.user.first_name }}</h2>
+
+            <p>
+                Your Legal Document AI Assistant helps you understand
+                your uploaded legal documents.
+            </p>
+
+        </section>
+
+
+        <section class="card">
+
+            <h2>Uploaded Documents</h2>
+
+            {% if documents %}
+
+                <div class="document-list">
+
+                    {% for document in documents %}
+
+                        <div class="document">
+
+                            <h3>📄 {{ document.title }}</h3>
+
+                            <p>
+                                Uploaded:
+                                {{ document.uploaded_at|date:"d M Y" }}
+                            </p>
+
+                            <div class="document-actions">
+
+                                <a href="{{ document.file.url }}"
+                                   target="_blank"
+                                   class="btn">
+                                    View PDF
+                                </a>
+
+                                <a href="{% url 'document_summary' document.id %}"
+                                   class="btn">
+                                    Summary
+                                </a>
+
+                                <a href="{% url 'important_clauses' document.id %}"
+                                   class="btn">
+                                    Important Clauses
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <h3>No Documents Uploaded</h3>
+
+                    <p>Upload your first legal PDF to get started.</p>
+
+                    <a href="{% url 'upload' %}" class="btn">
+                        Upload Document
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

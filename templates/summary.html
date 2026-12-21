@@ -1,0 +1,93 @@
+
+{% load markdown_extras %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Document Summary | Legal AI</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <h2>⚖ Legal AI</h2>
+
+        <a href="{% url 'home' %}">Dashboard</a>
+        <a href="{% url 'upload' %}">Upload Documents</a>
+        <a href="{% url 'chat' %}">AI Assistant</a>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <div class="header">
+
+            <div>
+                <h1>Document Summary</h1>
+                <p>AI-generated summary of your legal document.</p>
+            </div>
+
+        </div>
+
+
+        <section class="card">
+
+            <h2>📄 {{ document.title }}</h2>
+
+            <p>
+                Uploaded on:
+                {{ document.uploaded_at|date:"d M Y" }}
+            </p>
+
+
+            <div class="content-box">
+
+                <h3>Summary</h3>
+
+                {% if summary %}
+
+                    <div class="summary-content">
+                        {{ summary|markdown_format }}
+                    </div>
+
+                {% else %}
+
+                    <p>No summary available for this document.</p>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <div class="document-actions">
+
+            <a href="{% url 'home' %}" class="btn">
+                Back to Dashboard
+            </a>
+
+            <a href="{% url 'important_clauses' document.id %}" class="btn">
+                View Important Clauses
+            </a>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

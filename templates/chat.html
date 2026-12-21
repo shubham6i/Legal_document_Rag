@@ -1,0 +1,245 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Assistant | Legal AI</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <h2>⚖ Legal AI</h2>
+
+        <a href="{% url 'home' %}">Dashboard</a>
+        <a href="{% url 'upload' %}">Upload Documents</a>
+        <a href="{% url 'chat' %}" class="active">AI Assistant</a>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <div class="header">
+
+            <div>
+                <h1>Legal AI Assistant</h1>
+                <p>Ask questions about a selected legal document.</p>
+            </div>
+
+        </div>
+
+
+        <section class="card">
+
+            <h2>Select Your Document</h2>
+
+            {% if error %}
+                <p class="alert">{{ error }}</p>
+            {% endif %}
+
+            {% if documents %}
+
+                <form method="GET" action="{% url 'chat' %}">
+
+                    <div class="form-group">
+
+                        <label for="document_id">
+                            Choose Legal Document
+                        </label>
+
+                        <select
+                            name="document_id"
+                            id="document_id"
+                            required
+                            onchange="this.form.submit()"
+                        >
+
+                            <option value="">
+                                Select a document
+                            </option>
+
+                            {% for document in documents %}
+
+                                <option
+                                    value="{{ document.id }}"
+                                    {% if selected_document and selected_document.id == document.id %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    {{ document.title }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </form>
+
+            {% else %}
+
+                <p>No documents uploaded yet.</p>
+
+                <a href="{% url 'upload' %}" class="btn">
+                    Upload Document
+                </a>
+
+            {% endif %}
+
+
+            {% if selected_document %}
+
+                <p>
+                    <strong>Selected:</strong>
+                    {{ selected_document.title }}
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <section class="card">
+
+            <div class="chat-box" id="chat-box">
+
+                {% for message in messages %}
+
+                    {% if message.role == 'user' %}
+
+                        <div class="message user-message">
+
+                            <strong>You</strong>
+
+                            <p>{{ message.content }}</p>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="message ai-message">
+
+                            <strong>AI Assistant</strong>
+
+                            <p>{{ message.content|linebreaksbr }}</p>
+
+                            <small>
+                                For informational purposes only.
+                                Not professional legal advice.
+                            </small>
+
+                        </div>
+
+                    {% endif %}
+
+                {% empty %}
+
+                    <div class="empty-state">
+
+                        <div>🤖</div>
+
+                        <h3>How can I help you?</h3>
+
+                        <p>
+                            Select a document and ask your question.
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <form method="POST" class="chat-input" id="chat-form">
+
+                {% csrf_token %}
+
+                {% if selected_document %}
+
+                    <input
+                        type="hidden"
+                        name="document_id"
+                        value="{{ selected_document.id }}"
+                    >
+
+                {% endif %}
+
+                <input
+                    type="text"
+                    name="question"
+                    id="question-input"
+                    placeholder="Ask something about your document..."
+                    autocomplete="off"
+                    required
+                    {% if not selected_document %}disabled{% endif %}
+                >
+
+                <button
+                    type="submit"
+                    id="send-button"
+                    {% if not selected_document %}disabled{% endif %}
+                >
+                    Send ↑
+                </button>
+
+            </form>
+
+
+            <p class="chat-footer">
+                AI responses are informational and are not professional legal advice.
+            </p>
+
+        </section>
+
+
+        <a href="{% url 'home' %}">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+</div>
+
+
+<script>
+
+const chatForm = document.getElementById("chat-form");
+const questionInput = document.getElementById("question-input");
+const sendButton = document.getElementById("send-button");
+const chatBox = document.getElementById("chat-box");
+
+chatForm.addEventListener("submit", function(event) {
+
+    if (!questionInput.value.trim()) {
+        event.preventDefault();
+        return;
+    }
+
+    sendButton.disabled = true;
+    sendButton.textContent = "Sending...";
+
+});
+
+window.addEventListener("load", function() {
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Important Clauses | Legal AI</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <h2>⚖ Legal AI</h2>
+
+        <a href="{% url 'home' %}">Dashboard</a>
+        <a href="{% url 'upload' %}">Upload Documents</a>
+        <a href="{% url 'chat' %}">AI Assistant</a>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <div class="header">
+
+            <div>
+                <h1>Important Legal Clauses</h1>
+                <p>Understand the important terms in your document.</p>
+            </div>
+
+        </div>
+
+
+        <section class="card">
+
+            <h2>📄 {{ document.title }}</h2>
+
+            {% for clause in clauses %}
+
+                <div class="clause-card">
+
+                    <div class="clause-heading">
+
+                        <h3>
+                            {{ forloop.counter }}. {{ clause.name }}
+                        </h3>
+
+                        {% if clause.status == "Present" %}
+
+                            <span class="clause-status present">
+                                Present
+                            </span>
+
+                        {% else %}
+
+                            <span class="clause-status absent">
+                                Not Present
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="clause-section">
+
+                        <h4>Simple-English Meaning</h4>
+
+                        <p>
+                            {{ clause.explanation }}
+                        </p>
+
+                    </div>
+
+
+                    {% if clause.original_text %}
+
+                        <div class="clause-section">
+
+                            <h4>Original Text</h4>
+
+                            <blockquote>
+                                {{ clause.original_text }}
+                            </blockquote>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-state">
+
+                    <h3>No Important Clauses Found</h3>
+
+                    <p>
+                        We could not extract important clauses
+                        from this document.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+
+        <div class="document-actions">
+
+            <a href="{% url 'home' %}" class="btn">
+                Back to Dashboard
+            </a>
+
+            <a href="{% url 'document_summary' document.id %}" class="btn">
+                View Summary
+            </a>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
