@@ -1,4 +1,4 @@
-# Legal Document AI Assistant
+#Legal Document Intelligence System
 
 An AI-powered application that helps users understand legal PDF documents using Retrieval-Augmented Generation (RAG).
 
